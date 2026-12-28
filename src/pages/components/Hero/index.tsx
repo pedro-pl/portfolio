@@ -3,6 +3,7 @@ import { Icon } from '../../../components/Icon';
 import { links } from '../../../mocks/links';
 import { Wrapper } from '../../styles';
 import { Actions, Avatar, Container, Divider, Lead, Profile, Status, Title } from './styles';
+import avatar from '../../../assets/avatar.jpg';
 import cv from '../../../assets/Curriculo_Pedro_Lucas.pdf';
 
 export function Hero() {
@@ -10,7 +11,7 @@ export function Hero() {
         <Container>
             <Wrapper>
                 <Profile>
-                    <Avatar aria-hidden="true">PL</Avatar>
+                    <Avatar src={avatar} alt="Foto de Pedro Lucas" width={52} height={52} />
 
                     <div>
                         <strong>Pedro Lucas</strong>

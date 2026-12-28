@@ -28,17 +28,12 @@ export const Profile = styled.div`
     }
 `
 
-export const Avatar = styled.span`
-    display: grid;
-    place-items: center;
+export const Avatar = styled.img`
     width: 52px;
     height: 52px;
     border: 1px solid ${props => props.theme['border-strong']};
     border-radius: 50%;
-    background: ${props => props.theme['surface-alt']};
-    color: ${props => props.theme['text-muted']};
-    font-family: ${fonts.mono};
-    font-size: 14px;
+    object-fit: cover;
 `
 
 const pulse = keyframes`
