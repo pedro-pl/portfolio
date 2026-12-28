@@ -1,33 +1,61 @@
 import { createGlobalStyle } from 'styled-components'
+import { media } from './media'
 
 export const GlobalStyle = createGlobalStyle`
-  body.lock-scroll {
-    overflow: hidden;
+  *, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html {
+    color-scheme: ${props => props.theme['color-scheme']};
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+
+    ${media.tablet} {
+      scroll-padding-top: 40px;
+    }
   }
 
   body {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-
-    font-family: "Inter", sans-serif;
+    background: ${props => props.theme['background']};
+    color: ${props => props.theme['text']};
+    font-family: "Geist", system-ui, sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    transition: background-color 0.2s, color 0.2s;
   }
 
-  * {
-    ::-webkit-scrollbar {
-      width: 10px;
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  button {
+    font: inherit;
+    color: inherit;
+    cursor: pointer;
+  }
+
+  ul, ol {
+    list-style: none;
+  }
+
+  :focus-visible {
+    outline: 2px solid ${props => props.theme['accent']};
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
     }
 
-    ::-webkit-scrollbar-track {
-      background: #D8F3DC;
-    }
-
-    ::-webkit-scrollbar-thumb {
-      background: #212529;
-    }
-
-    ::-webkit-scrollbar-thumb:hover {
-      background: #555;
+    *, *::before, *::after {
+      animation: none !important;
+      transition: none !important;
     }
   }
 `

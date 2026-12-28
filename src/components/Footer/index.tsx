@@ -1,21 +1,17 @@
-import { IoLogoGithub, IoLogoLinkedin } from "react-icons/io5";
-import { Container } from "./styles"
+import { TextLink } from '../Button';
+import { Icon } from '../Icon';
+import { Container, Content } from './styles';
 
-interface LanguageProps{
-    language: string;
-}
-
-export function Footer({language}: LanguageProps){
-    return(
+export function Footer() {
+    return (
         <Container>
-            <div>
-                <p>© 2025 {language === "pt" ? 'Por' : 'By'} Pedro Lucas.</p>
-            </div>
+            <Content>
+                <p>© {new Date().getFullYear()} Pedro Lucas. Feito com React, TypeScript e Styled Components.</p>
 
-            <div>
-                <a href="https://www.linkedin.com/in/pedro-lucas-74745b21a/" target="_blank"><IoLogoLinkedin size={24}/></a>
-                <a href="https://github.com/pedro-pl" target="_blank"><IoLogoGithub size={24}/></a>
-            </div>
+                <TextLink href="#inicio" $muted>
+                    Voltar ao topo <Icon name="arrow-up" />
+                </TextLink>
+            </Content>
         </Container>
     )
 }

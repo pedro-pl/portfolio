@@ -1,49 +1,47 @@
 export const darkTheme = {
-    'background': '#131515',
-    'background-card': '#212529',
-    'sub-background': '#343a40',
-    'text': '#D8F3DC',
-    
-    'text-project': '#D8F3DC',  
-    'skill-background': '#339989',
-    'text-skill': '#D8F3DC',
-    'hover-link': '#14746f',
-    
-    'background-arrow': '#CED4DA',
-    'border-arrow': '#CED4DA',
+    'color-scheme': 'dark',
 
-    'scroll-track':'#D8F3DC',
-    'scroll-thumb':'#131515',
+    'background': '#0b0b0a',
+    'surface': '#141413',
+    'surface-alt': '#121211',
 
-    'background-knowledge': '#D8F3DC',
-    'text-knowledge': '#343a40',
+    'border': '#252523',
+    'border-strong': '#393935',
 
-    'toggle': '#adb5bd',
+    'text': '#f3f2ed',
+    'text-muted': '#a3a29b',
+    'text-subtle': '#807f78',
 
-    'background-menu' : '#2d6a4f' 
+    'accent': '#ff6b3d',
+    'accent-soft': 'rgba(255, 107, 61, 0.12)',
+
+    'success': '#4ade80',
+    'success-soft': 'rgba(74, 222, 128, 0.14)',
+
+    'window-shadow': '0 -12px 40px -16px rgba(0, 0, 0, 0.7)',
 }
 
-export const lightTheme = {
-    'background': '#e9ecef',
-    'background-card': '#ced4da',
-    'sub-background': '#adb5bd',
-    'text': '#333333',
-    
-    'text-project': '#333333',
-    'skill-background': '#14746f',
-    'text-skill': '#D8F3DC',
-    'hover-link': '#358f80',
+export type ThemeType = typeof darkTheme;
 
-    'background-arrow': 'transparent',
-    'border-arrow': '#333333',
+export const lightTheme: ThemeType = {
+    'color-scheme': 'light',
 
-    'scroll-track':'#e9ecef',
-    'scroll-thumb':'#333333',
+    'background': '#f6f5f1',
+    'surface': '#ffffff',
+    'surface-alt': '#efede7',
 
-    'background-knowledge': '#343a40',
-    'text-knowledge': '#faf3dd',
+    'border': '#e3e1d9',
+    'border-strong': '#cdcac0',
 
-    'toggle': '#1B4332',
+    'text': '#171715',
+    'text-muted': '#57564f',
+    'text-subtle': '#6e6c65',
 
-    'background-menu' : '#D8F3DC' 
+    'accent': '#c2410c',
+    'accent-soft': 'rgba(194, 65, 12, 0.08)',
+
+    'success': '#16a34a',
+    'success-soft': 'rgba(22, 163, 74, 0.14)',
+
+    'window-shadow': '0 -12px 40px -20px rgba(0, 0, 0, 0.25)',
 }

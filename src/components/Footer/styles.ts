@@ -1,31 +1,26 @@
-import styled from "styled-components";
+import styled from 'styled-components';
+import { media } from '../../styles/media';
 
 export const Container = styled.footer`
-    width: 100%;
-    height: 5vh;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
+    border-top: 1px solid ${props => props.theme['border']};
+`
 
-    div {
-        &:last-child {
-            width: 4rem;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-    }
+export const Content = styled.div`
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 28px 40px;
 
     p {
-        color: ${props => props.theme['text']};
+        color: ${props => props.theme['text-subtle']};
+        font-size: 14px;
     }
 
-    a {
-        text-decoration: none;
-        color: ${props => props.theme['text']};
-    }
-
-    @media (min-width: 1200px){
-        font-size: 1rem;
+    ${media.tablet} {
+        padding: 28px 20px;
     }
 `

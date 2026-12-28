@@ -1,113 +1,54 @@
-import { createContext, ReactNode } from "react";
+import { createContext, ReactNode, useState } from 'react';
+import { darkTheme, lightTheme, ThemeType } from '../styles/themes/default';
 
-
-import { useState } from 'react';
-import { aboutEn, aboutPtBr } from "../mocks/texts";
-import { darkTheme, lightTheme } from "../styles/themes/default";
-
-interface ThemeType {
-    background: string;
-    'background-arrow': string;
-    'background-card': string;
-    'sub-background': string;
-    'skill-background': string;
-    'text-skill': string;
-    'text-project': string;
-    text: string;
-    toggle: string;
-  }
+type ThemeColor = 'dark' | 'light';
 
 interface ContextType {
-    changeTheme: (themeColor: string) => void,
-    handleChangeColorTheme: () => void,
-    handleChangeLanguageAbout: () => void,
-    handlePointerDown: () => void,
-    handlePointerUp: (callback: () => void) => void,
-    theme: ThemeType,
-    about: string,
-    isLanguageOn: boolean,
-    isThemeOn: boolean,
-    themeColor: string,
+    theme: ThemeType;
+    themeColor: ThemeColor;
+    handleChangeColorTheme: () => void;
 }
+
+const STORAGE_KEY = 'portfolio:theme';
 
 export const Context = createContext({} as ContextType);
 
-export interface ContextProviderProps {
+interface ContextProviderProps {
     children: ReactNode;
 }
 
-export function ContextProvider({children}: ContextProviderProps){
-    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-    const [theme, setTheme] = useState(prefersDark ? darkTheme : lightTheme)
-    const [themeColor, setThemeColor] = useState(prefersDark ? 'dark' : 'light')
-    const [about, setAbout] = useState(aboutPtBr)
-    const [isLanguageOn, setIsLanguageOn] = useState(false);
-    const [isThemeOn, setIsThemeOn] = useState(false);
-    const [isDragging, setIsDragging] = useState(false);
-    
-    function changeTheme(themeColor: string){
-        if(themeColor === 'dark'){
-            setTheme(lightTheme)
-        }else{
-            setTheme(darkTheme)
-        }
-    }
-    
-    function handleChangeColorTheme(){
-        changeTheme(themeColor);
+function getInitialThemeColor(): ThemeColor {
+    try {
+        const saved = localStorage.getItem(STORAGE_KEY);
 
-        if(themeColor === 'dark'){
-            setThemeColor('light')
-        }else{
-            setThemeColor('dark')
-        }
-
-        setIsThemeOn(!isThemeOn);
+        if (saved === 'dark' || saved === 'light') return saved;
+    } catch {
+        // localStorage indisponível: segue a preferência do sistema
     }
-        
-    function handleChangeLanguageAbout(){
-        if(about === aboutPtBr){
-            setAbout(aboutEn)
-            setIsLanguageOn(!isLanguageOn)
-        }else{
-            setAbout(aboutPtBr)
-            setIsLanguageOn(!isLanguageOn)
+
+    return window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+}
+
+export function ContextProvider({ children }: ContextProviderProps) {
+    const [themeColor, setThemeColor] = useState<ThemeColor>(getInitialThemeColor);
+
+    function handleChangeColorTheme() {
+        const next = themeColor === 'dark' ? 'light' : 'dark';
+
+        setThemeColor(next);
+
+        try {
+            localStorage.setItem(STORAGE_KEY, next);
+        } catch {
+            // sem persistência, o tema vale só para esta visita
         }
     }
 
-    let pressTimer: ReturnType<typeof setTimeout> | null = null;
-
-    function handlePointerDown(){
-        pressTimer = setTimeout(() => {
-            setIsDragging(true);
-        }, 150);
-    };
-    
-    function handlePointerUp(callback: () => void){
-        if (pressTimer) {
-            clearTimeout(pressTimer);
-            pressTimer = null;
-        }
-    
-        if (!isDragging) {
-            callback();
-        }
-    
-        setIsDragging(false);
-    };
-
-    return(
+    return (
         <Context.Provider value={{
-            changeTheme,
-            handleChangeColorTheme,
-            handleChangeLanguageAbout,
-            handlePointerDown,
-            handlePointerUp,
-            theme,
-            about,
-            isLanguageOn,
-            isThemeOn,
-            themeColor
+            theme: themeColor === 'dark' ? darkTheme : lightTheme,
+            themeColor,
+            handleChangeColorTheme
         }}>
             {children}
         </Context.Provider>

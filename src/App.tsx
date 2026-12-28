@@ -9,6 +9,7 @@ function AppContent() {
 
   return (
     <ThemeProvider theme={theme}>
+      <GlobalStyle />
       <Home />
     </ThemeProvider>
   );
@@ -17,8 +18,7 @@ function AppContent() {
 function App() {
   return (
     <ContextProvider>
-      <GlobalStyle/>
-      <AppContent/>
+      <AppContent />
     </ContextProvider>
   )
 }
