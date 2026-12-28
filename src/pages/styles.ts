@@ -2,8 +2,12 @@ import styled from 'styled-components';
 import { media } from '../styles/media';
 
 export const Section = styled.section`
-    padding: clamp(72px, 11vw, 128px) 0;
+    padding: 64px 0;
     border-top: 1px solid ${props => props.theme['border']};
+
+    ${media.tablet} {
+        padding: 40px 0;
+    }
 `
 
 export const Wrapper = styled.div`

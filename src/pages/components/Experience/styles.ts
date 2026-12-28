@@ -17,6 +17,11 @@ export const Item = styled.li`
         gap: 12px;
         padding: 28px 0;
     }
+
+    &:last-child {
+        padding-bottom: 0;
+        border-bottom: 0;
+    }
 `
 
 export const Period = styled.div`

@@ -1,5 +1,4 @@
 import { createGlobalStyle } from 'styled-components'
-import { media } from './media'
 
 export const GlobalStyle = createGlobalStyle`
   *, *::before, *::after {
@@ -11,11 +10,8 @@ export const GlobalStyle = createGlobalStyle`
   html {
     color-scheme: ${props => props.theme['color-scheme']};
     scroll-behavior: smooth;
+    scroll-padding-top: 68px;
     -webkit-text-size-adjust: 100%;
-
-    ${media.tablet} {
-      scroll-padding-top: 40px;
-    }
   }
 
   body {

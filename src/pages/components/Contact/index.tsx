@@ -3,8 +3,8 @@ import { Button } from '../../../components/Button';
 import { Icon } from '../../../components/Icon';
 import { SectionEyebrow } from '../../../components/SectionHeader';
 import { email, links } from '../../../mocks/links';
-import { Wrapper } from '../../styles';
-import { Container, EmailBox, Lead, Socials, Title } from './styles';
+import { Section, Wrapper } from '../../styles';
+import { EmailBox, Lead, Socials, Title } from './styles';
 
 export function Contact() {
     const [copyStatus, setCopyStatus] = useState<'idle' | 'copied' | 'error'>('idle');
@@ -27,7 +27,7 @@ export function Contact() {
     }
 
     return (
-        <Container id="contato">
+        <Section id="contato">
             <Wrapper>
                 <SectionEyebrow index="05" label="Contato" />
 
@@ -61,6 +61,6 @@ export function Contact() {
                     </Button>
                 </Socials>
             </Wrapper>
-        </Container>
+        </Section>
     )
 }

@@ -1,11 +1,5 @@
 import styled from 'styled-components';
 import { fonts, media } from '../../../styles/media';
-import { Section } from '../../styles';
-
-export const Container = styled(Section)`
-    padding-top: calc(clamp(72px, 11vw, 128px) + 4px);
-    padding-bottom: clamp(88px, 13.2vw, 153.6px);
-`
 
 export const Title = styled.h2`
     margin-top: 22px;

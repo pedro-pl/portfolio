@@ -2,10 +2,10 @@ import styled, { keyframes } from 'styled-components';
 import { fonts, media } from '../../../styles/media';
 
 export const Container = styled.section`
-    padding: 136px 0 131px;
+    padding: 48px 0 64px;
 
     ${media.tablet} {
-        padding: 64px 0 72px;
+        padding: 24px 0 40px;
     }
 `
 
