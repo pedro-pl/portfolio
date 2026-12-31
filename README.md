@@ -1,54 +1,56 @@
-# React + TypeScript + Vite
+# Portfólio | Pedro Lucas
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Meu portfólio como desenvolvedor front-end, com experiência, projetos, stack e contato.
 
-Currently, two official plugins are available:
+**Acesse:** https://portfolio-eight-flame-68.vercel.app/
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+![Prévia do portfólio](public/og.png)
 
-## Expanding the ESLint configuration
+## Tecnologias
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+- React 19 e TypeScript
+- Styled Components
+- Vite
 
-```js
-export default tseslint.config({
-  extends: [
-    // Remove ...tseslint.configs.recommended and replace with this
-    ...tseslint.configs.recommendedTypeChecked,
-    // Alternatively, use this for stricter rules
-    ...tseslint.configs.strictTypeChecked,
-    // Optionally, add this for stylistic rules
-    ...tseslint.configs.stylisticTypeChecked,
-  ],
-  languageOptions: {
-    // other options...
-    parserOptions: {
-      project: ['./tsconfig.node.json', './tsconfig.app.json'],
-      tsconfigRootDir: import.meta.dirname,
-    },
-  },
-})
+## Destaques
+
+- Tema claro e escuro, que segue o sistema e guarda a escolha do visitante
+- Layout responsivo
+- Carrossel de imagens nos projetos, com setas, pontos e swipe
+- Visualização das imagens em tela cheia, com navegação pelo teclado
+- Respeito à preferência por menos animações do sistema
+
+## Como rodar
+
+```bash
+git clone https://github.com/pedro-pl/portfolio.git
+cd portfolio
+npm install
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+| Comando | O que faz |
+| --- | --- |
+| `npm run dev` | Inicia o servidor de desenvolvimento |
+| `npm run build` | Verifica os tipos e gera a versão de produção |
+| `npm run preview` | Abre a versão de produção localmente |
+| `npm run lint` | Roda o ESLint |
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+## Estrutura
 
-export default tseslint.config({
-  plugins: {
-    // Add the react-x and react-dom plugins
-    'react-x': reactX,
-    'react-dom': reactDom,
-  },
-  rules: {
-    // other rules...
-    // Enable its recommended typescript rules
-    ...reactX.configs['recommended-typescript'].rules,
-    ...reactDom.configs.recommended.rules,
-  },
-})
 ```
+src/
+├── assets/       imagens, ícones e currículo
+├── components/   componentes reutilizáveis
+├── contexts/     tema claro e escuro
+├── mocks/        conteúdo do site (projetos, experiências, stack e links)
+├── pages/        página e suas seções
+├── styles/       estilos globais e temas
+└── utils/        funções e hooks auxiliares
+```
+
+Para atualizar o conteúdo, edite os arquivos em `src/mocks`.
+
+## Contato
+
+[LinkedIn](https://www.linkedin.com/in/pedro-lucas-74745b21a/) · [GitHub](https://github.com/pedro-pl)
