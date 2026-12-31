@@ -25,7 +25,7 @@ export const projects: Project[] = [
         name: 'Moby',
         origin: 'Projeto pessoal',
         description: 'App de finanças pessoais para registrar gastos e entradas, definir orçamentos mensais e acompanhar tudo em gráficos.',
-        skills: ['React', 'TypeScript', 'Styled Components', 'React Query'],
+        skills: ['React', 'TypeScript', 'Styled Components', 'TanStack Query', 'Firebase'],
         images: [
             { src: MobyDashboard, alt: 'Painel do Moby com resumo do mês e gráficos' },
             { src: MobyMovements, alt: 'Lista de movimentações do Moby' },

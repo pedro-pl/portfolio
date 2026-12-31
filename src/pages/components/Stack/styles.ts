@@ -52,6 +52,7 @@ export const Card = styled.div<{ $highlight?: boolean }>`
     }
 
     ${props => props.$highlight && css`
+        grid-column: 1 / -1;
         border-color: color-mix(in srgb, ${props.theme['accent']} 35%, ${props.theme['border']});
         background:
             radial-gradient(120% 80% at 0 0, ${props.theme['accent-soft']}, transparent 60%),

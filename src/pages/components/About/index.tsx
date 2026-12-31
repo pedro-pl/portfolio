@@ -13,7 +13,7 @@ export function About() {
                         <p>
                             Sou formado em Análise e Desenvolvimento de Sistemas pela <strong>SPTech</strong>. Comecei
                             minha carreira como estagiário na <strong>Accenture</strong> em 2022 e hoje trabalho
-                            na <strong>TGID</strong>, onde desenvolvo e mantenho aplicações web em React e TypeScript.
+                            na <strong>Tgid</strong>, onde desenvolvo e mantenho aplicações web em React e TypeScript.
                         </p>
                         <p>
                             O que eu mais gosto no front-end é pegar um protótipo e transformar em uma interface que
@@ -29,11 +29,7 @@ export function About() {
                     <Facts>
                         <div>
                             <dt>Atualmente</dt>
-                            <dd>Desenvolvedor Front-end na TGID</dd>
-                        </div>
-                        <div>
-                            <dt>Buscando</dt>
-                            <dd>Vagas de front-end pleno</dd>
+                            <dd>Desenvolvedor Front-end na Tgid</dd>
                         </div>
                         <div>
                             <dt>Formação</dt>

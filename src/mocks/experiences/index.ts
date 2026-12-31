@@ -17,15 +17,17 @@ export const experiences: Experience[] = [
     {
         id: 0,
         role: 'Desenvolvedor Front-end',
-        company: 'TGID',
+        company: 'Tgid',
         start: { year: 2025, month: 8 },
         activities: [
             'Desenvolvimento e manutenção de aplicações web em React e TypeScript para diferentes produtos, do protótipo à entrega.',
-            'Criação de componentes reutilizáveis com Styled Components e participação em redesigns de telas existentes.',
-            'Integração com APIs REST e gerenciamento de dados do servidor com React Query.',
+            'Integração com APIs REST e cache de dados com TanStack Query, evitando requisições desnecessárias e telas de carregamento repetidas.',
+            'Testes unitários com Vitest e React Testing Library, e testes end-to-end dos fluxos da aplicação com Playwright.',
+            'Introdução de práticas de acessibilidade, com HTML semântico e atributos para leitores de tela.',
+            'Criação de hooks personalizados e componentes reutilizáveis, separando a lógica da interface.',
             'Autonomia nas decisões técnicas do front-end e participação ativa em code reviews, trabalhando com metodologias ágeis.',
         ],
-        skills: ['React', 'TypeScript', 'React Query', 'Styled Components'],
+        skills: ['React', 'TypeScript', 'TanStack Query', 'Styled Components', 'Vitest', 'React Testing Library', 'Playwright'],
     },
     {
         id: 1,
