@@ -14,6 +14,10 @@ export const GlobalStyle = createGlobalStyle`
     -webkit-text-size-adjust: 100%;
   }
 
+  html:has(dialog[open]) {
+    overflow: hidden;
+  }
+
   body {
     background: ${props => props.theme['background']};
     color: ${props => props.theme['text']};
